@@ -235,6 +235,15 @@
                         android:textSize="14sp"
                         android:hint="@string/settings_card_upgrade_id_list_hint"
                         android:layout_marginLeft="8dp"/>
+
+                <!-- 筛选入口：从进阶界面筛出可升阶的 R/SR 卡并回填 -->
+                <Button
+                        android:id="@+id/btn_filter_card_upgrade"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:text="@string/btn_filter_card_upgrade"
+                        android:textSize="14sp"/>
             </LinearLayout>
 
             <!-- 角色名参数 -->
@@ -333,6 +342,76 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
+
+    </LinearLayout>
+
+    <!-- 第三态：卡牌升阶筛选页 -->
+    <LinearLayout
+            android:id="@+id/layout_filter_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:visibility="gone">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="8dp"
+                android:background="#F0F0F0">
+
+            <ImageView
+                    android:id="@+id/btn_filter_back"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_arrow_back_black_24dp"
+                    android:contentDescription="@string/btn_back"
+                    android:padding="6dp"/>
+
+            <TextView
+                    android:id="@+id/text_filter_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/filter_title"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginLeft="4dp"/>
+        </LinearLayout>
+
+        <ListView
+                android:id="@+id/listView_filter_candidates"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+        <!-- 固定底栏：仅结果区存在时显示 -->
+        <LinearLayout
+                android:id="@+id/layout_filter_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="8dp"
+                android:background="#F0F0F0"
+                android:visibility="gone">
+
+            <TextView
+                    android:id="@+id/text_filter_selected"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14sp"/>
+
+            <Button
+                    android:id="@+id/btn_filter_confirm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_btn_confirm"
+                    android:minHeight="40dp"/>
+        </LinearLayout>
 
     </LinearLayout>
 

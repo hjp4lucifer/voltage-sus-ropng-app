@@ -22,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import cn.lucifer.voltage.sus.auto.AutoRaidGacha;
 import cn.lucifer.voltage.sus.dict.CharaConst;
+import cn.lucifer.voltagesusropngapp.MainActivity;
 import cn.lucifer.voltagesusropngapp.R;
 import cn.lucifer.voltagesusropngapp.adt.CharaChoiceAdapter;
 import cn.lucifer.voltagesusropngapp.adt.LogAdapter;
@@ -31,6 +32,7 @@ import cn.lucifer.voltagesusropngapp.service.AutoPresentBatchService;
 import cn.lucifer.voltagesusropngapp.service.AutoPresentCharacterService;
 import cn.lucifer.voltagesusropngapp.service.AutoRaidClimbService;
 import cn.lucifer.voltagesusropngapp.service.AutoRaidGachaService;
+import cn.lucifer.voltagesusropngapp.ui.CardUpgradeFilterPage;
 import cn.lucifer.voltagesusropngapp.ui.MainUIControl;
 import cn.lucifer.voltagesusropngapp.util.AppSettings;
 import cn.lucifer.voltagesusropngapp.util.LogPrinter;
@@ -76,6 +78,7 @@ public class FunctionFragment extends Fragment {
 	private EditText editSleepBase;
 	private View paramCardUpgradeIdsRow;
 	private EditText editCardUpgradeIds;
+	private Button btnFilterCardUpgrade;
 	private View paramCharacterNameRow;
 	private EditText editCharacterName;
 	private Button btnChooseCharacter;
@@ -83,6 +86,12 @@ public class FunctionFragment extends Fragment {
 	private EditText editExcludeName;
 	private View paramMaxCountRow;
 	private EditText editMaxCount;
+
+	// ==================== 卡牌升阶筛选页（第三态） ====================
+
+	private View layoutFilterState;
+	private CardUpgradeFilterPage filterPage;
+	private boolean filterPageVisible;
 
 	// ==================== 日志 ====================
 
@@ -162,6 +171,7 @@ public class FunctionFragment extends Fragment {
 		editSleepBase = root.findViewById(R.id.edit_sleep_base);
 		paramCardUpgradeIdsRow = root.findViewById(R.id.param_card_upgrade_ids_row);
 		editCardUpgradeIds = root.findViewById(R.id.edit_card_upgrade_ids);
+		btnFilterCardUpgrade = root.findViewById(R.id.btn_filter_card_upgrade);
 		paramCharacterNameRow = root.findViewById(R.id.param_character_name_row);
 		editCharacterName = root.findViewById(R.id.edit_character_name);
 		btnChooseCharacter = root.findViewById(R.id.btn_choose_character);
@@ -169,6 +179,21 @@ public class FunctionFragment extends Fragment {
 		editExcludeName = root.findViewById(R.id.edit_exclude_name);
 		paramMaxCountRow = root.findViewById(R.id.param_max_count_row);
 		editMaxCount = root.findViewById(R.id.edit_max_count);
+
+		// 卡牌升阶筛选页（第三态）
+		layoutFilterState = root.findViewById(R.id.layout_filter_state);
+		filterPage = new CardUpgradeFilterPage(getActivity(), layoutFilterState,
+				new CardUpgradeFilterPage.Callback() {
+					@Override
+					public void onClose() {
+						closeFilterPage();
+					}
+
+					@Override
+					public void onApply(List<Integer> cardIds) {
+						applyFilteredCardIds(cardIds);
+					}
+				});
 
 		// 日志
 		listViewLog = root.findViewById(R.id.listView_log);
@@ -202,6 +227,14 @@ public class FunctionFragment extends Fragment {
 			}
 		});
 
+		// 卡牌升阶筛选按钮
+		btnFilterCardUpgrade.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				openFilterPage();
+			}
+		});
+
 		// 返回键拦截
 		root.setFocusableInTouchMode(true);
 		root.requestFocus();
@@ -209,6 +242,11 @@ public class FunctionFragment extends Fragment {
 			@Override
 			public boolean onKey(View v, int keyCode, KeyEvent event) {
 				if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
+					if (filterPageVisible) {
+						// 查询中由页面拦截（防误触），否则关闭筛选页
+						filterPage.handleBack();
+						return true;
+					}
 					if (currentFocusFunction != null) {
 						if (isCurrentFunctionRunning()) {
 							return true;
@@ -255,6 +293,17 @@ public class FunctionFragment extends Fragment {
 		} catch (Exception e) {
 			Log.w("FunctionFragment", "unregisterReceiver statusReceiver error", e);
 		}
+	}
+
+	@Override
+	public void onDestroyView() {
+		if (null != filterPage) {
+			filterPage.release();
+			filterPage = null;
+		}
+		filterPageVisible = false;
+		setBottomNavVisible(true);
+		super.onDestroyView();
 	}
 
 	// ==================== 列表态 ====================
@@ -327,6 +376,10 @@ public class FunctionFragment extends Fragment {
 	 * 切换到列表态
 	 */
 	private void switchToListState() {
+		if (filterPageVisible) {
+			closeFilterPage();
+		}
+		setBottomNavVisible(true);
 		currentFocusFunction = null;
 		layoutListState.setVisibility(View.VISIBLE);
 		layoutFocusState.setVisibility(View.GONE);
@@ -351,6 +404,61 @@ public class FunctionFragment extends Fragment {
 		// 切换视图
 		layoutListState.setVisibility(View.GONE);
 		layoutFocusState.setVisibility(View.VISIBLE);
+	}
+
+	// ==================== 卡牌升阶筛选页 ====================
+
+	/**
+	 * 进入筛选页：模态显示（隐藏底部导航），并把条件重置为默认值
+	 */
+	private void openFilterPage() {
+		if (filterPageVisible || null != currentRunningService) {
+			return;
+		}
+		filterPageVisible = true;
+		filterPage.onShow();
+		layoutListState.setVisibility(View.GONE);
+		layoutFocusState.setVisibility(View.GONE);
+		layoutFilterState.setVisibility(View.VISIBLE);
+		setBottomNavVisible(false);
+	}
+
+	/**
+	 * 退出筛选页：丢弃条件与结果，恢复聚焦态与底部导航
+	 */
+	private void closeFilterPage() {
+		if (!filterPageVisible) {
+			return;
+		}
+		filterPageVisible = false;
+		layoutFilterState.setVisibility(View.GONE);
+		layoutFocusState.setVisibility(View.VISIBLE);
+		setBottomNavVisible(true);
+	}
+
+	/**
+	 * 回填：按结果清单顺序把 card_id 以逗号连接后覆盖输入框（仍由[开始]时落库）
+	 */
+	private void applyFilteredCardIds(List<Integer> cardIds) {
+		StringBuilder builder = new StringBuilder();
+		for (int index = 0; index < cardIds.size(); index++) {
+			if (index > 0) {
+				builder.append(',');
+			}
+			builder.append(cardIds.get(index));
+		}
+		editCardUpgradeIds.setText(builder.toString());
+		closeFilterPage();
+		Toast.makeText(getContext(), getString(R.string.filter_filled, cardIds.size()), Toast.LENGTH_SHORT).show();
+	}
+
+	/**
+	 * 隐藏/恢复底部导航（筛选页是模态子页面）
+	 */
+	private void setBottomNavVisible(boolean visible) {
+		if (null != getActivity() && getActivity() instanceof MainActivity) {
+			((MainActivity) getActivity()).setBottomNavVisible(visible);
+		}
 	}
 
 	// ==================== 参数配置 ====================
@@ -644,6 +752,9 @@ public class FunctionFragment extends Fragment {
 			btnFocusStart.setText(R.string.btn_start);
 			btnBack.setEnabled(true);
 		}
+
+		// 运行中禁止进入筛选页（避免与运行中的任务并发请求同一会话）
+		btnFilterCardUpgrade.setEnabled(null == currentRunningService);
 	}
 
 	/**
@@ -736,6 +847,8 @@ public class FunctionFragment extends Fragment {
 			return getString(R.string.action_present_character);
 		} else if (MainUIControl.SERVICE_PRESENT_BATCH.equals(serviceName)) {
 			return getString(R.string.action_present_batch);
+		} else if (MainUIControl.SERVICE_SIMPLE_API.equals(serviceName)) {
+			return getString(R.string.service_simple_api);
 		}
 		return serviceName;
 	}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 可升阶候选行：选择框 + card_id + 卡名 + 稀有度 + 状态（一张卡一行） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+    <!-- 勾选由整行点击切换，CheckBox 自身不接收焦点/点击 -->
+    <CheckBox
+            android:id="@+id/check_candidate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:clickable="false"/>
+
+    <TextView
+            android:id="@+id/text_candidate_card_id"
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            android:textSize="12sp"
+            android:textColor="#888888"/>
+
+    <TextView
+            android:id="@+id/text_candidate_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="14sp"/>
+
+    <TextView
+            android:id="@+id/text_candidate_rare"
+            android:layout_width="36dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+
+    <TextView
+            android:id="@+id/text_candidate_status"
+            android:layout_width="68dp"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            android:textSize="12sp"
+            android:textColor="#666666"/>
+
+</LinearLayout>

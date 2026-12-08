@@ -13,6 +13,7 @@ import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.MenuItem;
+import android.view.View;
 import cn.lucifer.util.LogUtils;
 import cn.lucifer.voltagesusropngapp.fragment.FunctionFragment;
 import cn.lucifer.voltagesusropngapp.fragment.SettingsFragment;
@@ -163,6 +164,18 @@ public class MainActivity extends AppCompatActivity {
 		}
 		// 发送停止广播
 		MainUIUtils.sendStop();
+	}
+
+	/**
+	 * 隐藏/恢复底部导航。
+	 * <p>
+	 * 供功能页的模态子页面（卡牌升阶筛选页）使用：隐藏后 {@code fragment_container}
+	 * 会按约束自动撑满，页面获得完整高度；离开子页面时必须恢复。
+	 */
+	public void setBottomNavVisible(boolean visible) {
+		if (null != navigation) {
+			navigation.setVisibility(visible ? View.VISIBLE : View.GONE);
+		}
 	}
 
 	/**

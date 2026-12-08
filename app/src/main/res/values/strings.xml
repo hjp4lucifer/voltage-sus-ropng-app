@@ -39,6 +39,35 @@
     <string name="btn_choose_character">选择</string>
     <string name="dialog_title_choose_character">选择角色</string>
 
+    <!-- 卡牌升阶筛选 -->
+    <string name="btn_filter_card_upgrade">筛选</string>
+    <string name="filter_title">筛选可升阶卡牌</string>
+    <string name="filter_section_character">人物（已选 %1$d）</string>
+    <string name="filter_section_type">卡牌类型（%1$d/%2$d）</string>
+    <string name="filter_section_rare">稀有度（%1$d）</string>
+    <string name="filter_expand_other">展开其他角色（%1$d）</string>
+    <string name="filter_collapse_other">收起其他角色</string>
+    <string name="filter_btn_query">查询</string>
+    <string name="filter_querying">查询中…</string>
+    <string name="filter_querying_hint">网络异常时会自动重试，请稍候</string>
+    <string name="filter_select_all">全选</string>
+    <string name="filter_select_none">全不选</string>
+    <string name="filter_summary">共 %1$d 张 · 已选 %2$d · R %3$d / SR %4$d</string>
+    <string name="filter_empty">没有符合条件的可升阶卡牌</string>
+    <string name="filter_failed">获取卡牌失败，请稍后重试</string>
+    <string name="filter_service_busy">有任务正在运行，稍后再试</string>
+    <string name="filter_select_one_per_group">人物、卡牌类型、稀有度各至少选择一项</string>
+    <string name="filter_applied">筛选条件：%1$s（点击修改）</string>
+    <string name="filter_btn_confirm">确定</string>
+    <string name="filter_selected">已选 %1$d / %2$d</string>
+    <string name="filter_filled">已填入 %1$d 张卡牌</string>
+    <string name="filter_status_level_one">育成×%1$d</string>
+    <string name="filter_status_max_level">升阶×%1$d</string>
+    <string name="filter_status_both">育成+升阶</string>
+    <string name="filter_summary_characters">%1$d 人</string>
+    <string name="filter_summary_all_types">全类型</string>
+    <string name="service_simple_api">数据查询</string>
+
     <!-- 设置页 -->
     <string name="settings_title">全局配置</string>
     <string name="settings_arena_id">Arena ID</string>

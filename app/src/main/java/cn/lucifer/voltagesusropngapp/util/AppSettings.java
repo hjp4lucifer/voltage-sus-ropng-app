@@ -11,6 +11,7 @@ import cn.lucifer.voltagesusropngapp.service.AutoPresentBatchService;
 import cn.lucifer.voltagesusropngapp.service.AutoPresentCharacterService;
 import cn.lucifer.voltagesusropngapp.service.AutoRaidClimbService;
 import cn.lucifer.voltagesusropngapp.service.AutoRaidGachaService;
+import cn.lucifer.voltagesusropngapp.service.SimpleApiService;
 import cn.lucifer.voltagesusropngapp.ui.MainUIControl;
 
 import java.util.ArrayList;
@@ -65,6 +66,7 @@ public final class AppSettings {
 		SERVICE_CLASS_NAME_MAP.put(MainUIControl.SERVICE_PRESENT_BATCH, AutoPresentBatchService.class.getName());
 		SERVICE_CLASS_NAME_MAP.put(MainUIControl.SERVICE_RAID_GACHA, AutoRaidGachaService.class.getName());
 		SERVICE_CLASS_NAME_MAP.put(MainUIControl.SERVICE_RAID_CLIMB, AutoRaidClimbService.class.getName());
+		SERVICE_CLASS_NAME_MAP.put(MainUIControl.SERVICE_SIMPLE_API, SimpleApiService.class.getName());
 	}
 
 	private AppSettings() {
