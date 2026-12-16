@@ -1,55 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 可升阶候选行：选择框 + card_id + 卡名 + 稀有度 + 状态（一张卡一行） -->
+<!-- 可升阶候选行：第一行 选择框 + card_id + 卡名 + 稀有度 + 状态/event；第二行 SR 目标预览（未解析到目标时隐藏） -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:orientation="vertical"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
         android:paddingTop="8dp"
         android:paddingBottom="8dp">
 
-    <!-- 勾选由整行点击切换，CheckBox 自身不接收焦点/点击 -->
-    <CheckBox
-            android:id="@+id/check_candidate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:focusable="false"
-            android:clickable="false"/>
+    <!-- 第一行：左打包链，卡名只占内容宽度并 constrainedWidth 截断，SR/状态/event 紧跟名称 -->
+    <android.support.constraint.ConstraintLayout
+            android:id="@+id/layout_candidate_main"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-    <TextView
-            android:id="@+id/text_candidate_card_id"
-            android:layout_width="52dp"
-            android:layout_height="wrap_content"
-            android:gravity="right"
-            android:textSize="12sp"
-            android:textColor="#888888"/>
+        <!-- 勾选由整行点击切换，CheckBox 自身不接收焦点/点击 -->
+        <CheckBox
+                android:id="@+id/check_candidate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:clickable="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
 
+        <TextView
+                android:id="@+id/text_candidate_card_id"
+                android:layout_width="48dp"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:textColor="#888888"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/check_candidate"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+                android:id="@+id/text_candidate_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="14sp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/text_candidate_rare"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toEndOf="@id/text_candidate_card_id"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+                android:id="@+id/text_candidate_rare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/text_candidate_status"
+                app:layout_constraintStart_toEndOf="@id/text_candidate_name"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+                android:id="@+id/text_candidate_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:gravity="right"
+                android:maxLines="2"
+                android:textColor="#666666"
+                android:textSize="12sp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/text_candidate_rare"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+    </android.support.constraint.ConstraintLayout>
+
+    <!-- 第二行：目标 UR 预览（→UR 卡名 maxLevel=N / 未拥有，溢出红色、event 橙色由代码着色） -->
     <TextView
-            android:id="@+id/text_candidate_name"
-            android:layout_width="0dp"
+            android:id="@+id/text_candidate_target"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginLeft="8dp"
-            android:maxLines="1"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
-            android:textSize="14sp"/>
-
-    <TextView
-            android:id="@+id/text_candidate_rare"
-            android:layout_width="36dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
+            android:maxLines="2"
+            android:paddingLeft="32dp"
+            android:textColor="#666666"
             android:textSize="12sp"
-            android:textStyle="bold"/>
-
-    <TextView
-            android:id="@+id/text_candidate_status"
-            android:layout_width="68dp"
-            android:layout_height="wrap_content"
-            android:gravity="right"
-            android:textSize="12sp"
-            android:textColor="#666666"/>
+            android:visibility="gone"/>
 
 </LinearLayout>

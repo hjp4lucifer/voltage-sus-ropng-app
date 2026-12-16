@@ -39,7 +39,8 @@ import java.util.Set;
 /**
  * 卡牌升阶筛选页（FunctionFragment 的第三态）。
  * <p>
- * 一个页面内完成：条件区（可折叠）→ 查询（由 {@link SimpleApiService} 后台执行）→ 结果清单（默认全选）
+ * 一个页面内完成：条件区（可折叠）→ 查询（由 {@link SimpleApiService} 后台执行）→ 结果清单
+ * （默认勾选非溢出候选，溢出浪费大于 0 的 SR 候选默认不勾选，仍可手动勾选 / 全选）
  * → 按清单顺序回填 card_id。条件区作为 ListView 的 header，查询成功后折叠为一行摘要，
  * 结果滑动时会随 header 一起滚出屏幕；确定按钮固定在底栏。
  * <p>
@@ -558,7 +559,9 @@ public class CardUpgradeFilterPage {
 		candidates.addAll(result);
 		selectedCardIds.clear();
 		for (CardUpgradeCandidate candidate : result) {
-			selectedCardIds.add(candidate.cardId);
+			if (0 == candidate.targetOverflowWaste) {
+				selectedCardIds.add(candidate.cardId);
+			}
 		}
 		adapter.setCandidates(candidates);
 

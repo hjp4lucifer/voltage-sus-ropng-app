@@ -63,7 +63,12 @@
     <string name="filter_filled">已填入 %1$d 张卡牌</string>
     <string name="filter_status_level_one">育成×%1$d</string>
     <string name="filter_status_max_level">升阶×%1$d</string>
-    <string name="filter_status_both">育成+升阶</string>
+    <string name="filter_status_both">育成×%1$d 升阶×%2$d</string>
+    <string name="filter_event">event</string>
+    <string name="filter_target_ur">→UR %1$s</string>
+    <string name="filter_target_owned">maxLevel=%1$d</string>
+    <string name="filter_target_unowned">未拥有</string>
+    <string name="filter_overflow">溢出%1$d</string>
     <string name="filter_summary_characters">%1$d 人</string>
     <string name="filter_summary_all_types">全类型</string>
     <string name="service_simple_api">数据查询</string>
