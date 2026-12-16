@@ -14,6 +14,7 @@ import android.widget.CheckBox;
 import android.widget.TextView;
 import cn.lucifer.voltage.sus.card.CardUpgradeCandidate;
 import cn.lucifer.voltage.sus.dict.CardRareEnum;
+import cn.lucifer.voltage.sus.dict.CardTypeEnum;
 import cn.lucifer.voltagesusropngapp.R;
 
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import java.util.Set;
 /**
  * 可升阶候选列表适配器：一行一张卡。
  * <p>
- * 第一行：选择框 + card_id + 卡名 + 稀有度 + 状态（{@code 育成×A} / {@code 升阶×B} /
+ * 第一行：选择框 + 属性（火 / 水 / 风）+ card_id + 卡名 + 稀有度 + 状态（{@code 育成×A} / {@code 升阶×B} /
  * {@code 育成×A 升阶×B}，只数无活动标记的可处理收集）；SR 卡任一收集带活动标记时，
  * 在状态后追加橙色 {@code event}。
  * <p>
@@ -92,6 +93,7 @@ public class CardUpgradeCandidateAdapter extends BaseAdapter {
 		CardUpgradeCandidate candidate = candidates.get(position);
 
 		CheckBox checkBox = rowView.findViewById(R.id.check_candidate);
+		TextView textType = rowView.findViewById(R.id.text_candidate_type);
 		TextView textCardId = rowView.findViewById(R.id.text_candidate_card_id);
 		TextView textName = rowView.findViewById(R.id.text_candidate_name);
 		TextView textRare = rowView.findViewById(R.id.text_candidate_rare);
@@ -99,6 +101,8 @@ public class CardUpgradeCandidateAdapter extends BaseAdapter {
 		TextView textTarget = rowView.findViewById(R.id.text_candidate_target);
 
 		checkBox.setChecked(selectedCardIds.contains(candidate.cardId));
+		CardTypeEnum cardType = CardTypeEnum.findByType(candidate.type);
+		textType.setText(null == cardType ? "" : cardType.getName());
 		textCardId.setText(String.valueOf(candidate.cardId));
 		textName.setText(candidate.name);
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 可升阶候选行：第一行 选择框 + card_id + 卡名 + 稀有度 + 状态/event；第二行 SR 目标预览（未解析到目标时隐藏） -->
+<!-- 可升阶候选行：第一行 选择框 + 属性 + card_id + 卡名 + 稀有度 + 状态/event；第二行 SR 目标预览（未解析到目标时隐藏） -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
@@ -27,15 +27,27 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"/>
 
+        <!-- 属性（火 / 水 / 风）：升阶不改变属性，目标 UR 属性与 SR 相同 -->
         <TextView
-                android:id="@+id/text_candidate_card_id"
-                android:layout_width="48dp"
+                android:id="@+id/text_candidate_type"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="right"
-                android:textColor="#888888"
+                android:layout_marginLeft="4dp"
+                android:textColor="#666666"
                 android:textSize="12sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/check_candidate"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+                android:id="@+id/text_candidate_card_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:textColor="#888888"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/text_candidate_type"
                 app:layout_constraintTop_toTopOf="parent"/>
 
         <TextView
